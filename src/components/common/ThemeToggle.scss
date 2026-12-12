@@ -5,12 +5,18 @@
   @include glass-panel(14px);
   @include flex-center;
   @include focus-ring;
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
   border-radius: $radius-full;
   color: var(--text-primary);
   position: relative;
   overflow: hidden;
+
+  @include respond-to('sm') {
+    width: 42px;
+    height: 42px;
+  }
 
   &:hover {
     border-color: var(--border-glass-hover);
