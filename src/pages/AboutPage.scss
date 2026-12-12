@@ -1,0 +1,169 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.about-page {
+  &__intro-grid {
+    display: grid;
+    gap: 2rem;
+    margin-bottom: 4rem;
+    align-items: stretch;
+
+    @include respond-to('lg') {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+  }
+
+  &__profile-card {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: 100%;
+  }
+
+  &__avatar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+  }
+
+  &__profile-meta {
+    h2 {
+      font-family: $font-name;
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      font-family: $font-mono;
+      font-size: 0.8rem;
+      color: var(--accent-primary);
+    }
+  }
+
+  &__facts {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  &__fact-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0.95rem;
+    border-radius: $radius-md;
+    background: var(--surface-highlight);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+
+    svg {
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+  }
+
+  &__profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  &__story-card {
+    padding: 2rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.15rem;
+
+    @include respond-to('md') {
+      padding: 2.35rem;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+  }
+
+  &__pillars-title {
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    margin-bottom: 1.5rem;
+  }
+
+  &__pillars-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: 4rem;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__pillar-card {
+    padding: 1.75rem;
+    height: 100%;
+
+    h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.55rem;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+    }
+  }
+
+  &__pillar-icon {
+    @include flex-center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--surface-highlight);
+    border: 1px solid var(--border-glass);
+    color: var(--accent-primary);
+    margin-bottom: 1rem;
+  }
+
+  &__workflow {
+    display: grid;
+    gap: 1.15rem;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__workflow-card {
+    padding: 1.5rem;
+    height: 100%;
+
+    span {
+      font-family: $font-mono;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+  }
+}

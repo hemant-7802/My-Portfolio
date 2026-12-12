@@ -1,0 +1,158 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.navbar-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-navbar;
+  padding: 0.85rem $container-pad-x 0;
+  pointer-events: none;
+}
+
+.navbar {
+  @include glass-panel(20px, true);
+  max-width: $container-max;
+  margin-inline: auto;
+  height: 64px;
+  padding: 0 1.15rem;
+  border-radius: $radius-full;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: auto;
+
+  @include respond-to('lg') {
+    padding: 0 1.5rem;
+  }
+
+  &__brand {
+    @include focus-ring;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: $radius-full;
+    flex-shrink: 0;
+  }
+
+  &__avatar {
+    transition: transform $transition-fast;
+  }
+
+  &__brand:hover &__avatar {
+    transform: scale(1.06);
+  }
+
+  &__brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  &__name {
+    font-family: $font-name;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  &__role {
+    font-family: $font-mono;
+    font-size: 0.68rem;
+    color: var(--accent-primary);
+  }
+
+  &__links {
+    display: none;
+    align-items: center;
+    gap: 0.25rem;
+
+    @include respond-to('lg') {
+      display: flex;
+    }
+  }
+
+  &__link {
+    @include focus-ring;
+    position: relative;
+    padding: 0.5rem 0.95rem;
+    border-radius: $radius-full;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color $transition-fast;
+
+    &:hover,
+    &.is-active {
+      color: var(--text-primary);
+    }
+  }
+
+  &__active-pill {
+    position: absolute;
+    inset: 0;
+    border-radius: $radius-full;
+    background: var(--surface-highlight);
+    border: 1px solid var(--border-glass-hover);
+    z-index: -1;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  &__menu-btn {
+    @include glass-panel(14px);
+    @include flex-center;
+    @include focus-ring;
+    width: 42px;
+    height: 42px;
+    border-radius: $radius-full;
+    color: var(--text-primary);
+
+    @include respond-to('lg') {
+      display: none;
+    }
+  }
+}
+
+.mobile-drawer {
+  @include glass-panel(22px, true);
+  max-width: $container-max;
+  margin: 0.65rem auto 0;
+  padding: 1rem;
+  border-radius: $radius-lg;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  pointer-events: auto;
+
+  @include respond-to('lg') {
+    display: none;
+  }
+
+  &__link {
+    @include focus-ring;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.82rem 1rem;
+    border-radius: $radius-md;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition:
+      background-color $transition-fast,
+      color $transition-fast;
+
+    &:hover,
+    &.is-active {
+      background: var(--surface-highlight);
+      color: var(--accent-primary);
+    }
+  }
+}

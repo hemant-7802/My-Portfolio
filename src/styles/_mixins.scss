@@ -1,0 +1,72 @@
+@use 'sass:map';
+@use './variables' as *;
+
+// =============================================================================
+// Reusable SCSS Mixins (Glassmorphism, Responsive Breakpoints, 3D Effects)
+// =============================================================================
+
+/// Media query helper using the $breakpoints map in _variables.scss
+@mixin respond-to($bp) {
+  $value: map.get($breakpoints, $bp);
+  @if $value {
+    @media (min-width: $value) {
+      @content;
+    }
+  } @else {
+    @warn "Unknown breakpoint: `#{$bp}`.";
+  }
+}
+
+/// Max-width media query helper for mobile-only overrides
+@mixin respond-below($bp) {
+  $value: map.get($breakpoints, $bp);
+  @if $value {
+    @media (max-width: ($value - 0.02px)) {
+      @content;
+    }
+  }
+}
+
+/// Frosted glassmorphism panel with specular border and ambient shadow
+@mixin glass-panel($blur: 18px, $strong: false) {
+  @if $strong {
+    background: var(--surface-glass-strong);
+  } @else {
+    background: var(--surface-glass);
+  }
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+  transition:
+    background-color $transition-base,
+    border-color $transition-base,
+    box-shadow $transition-base,
+    transform $transition-base;
+}
+
+/// Gradient text treatment for headings and emphasis
+@mixin gradient-text {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/// Accessible keyboard focus ring
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+  }
+}
+
+/// Center contents with Flexbox
+@mixin flex-center($gap: 0) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}

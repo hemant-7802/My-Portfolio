@@ -1,0 +1,287 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+// =============================================================================
+// Global Reset, Base Typography, Ambient 3D Grid & Shared Utility Classes
+// =============================================================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: $font-sans;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition:
+    background-color $transition-base,
+    color $transition-base;
+}
+
+// Hide default pointer only on fine-pointer devices when CustomCursor is active
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select {
+    cursor: none !important;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-display;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+// Custom Scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-glass);
+  border-radius: $radius-full;
+
+  &:hover {
+    background: var(--accent-primary);
+  }
+}
+
+// =============================================================================
+// Shared Layout & Component Utility Classes
+// =============================================================================
+
+.container {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: $container-pad-x;
+}
+
+.page-section {
+  position: relative;
+  padding-top: calc($nav-height + 2.5rem);
+  padding-bottom: 5rem;
+  min-height: calc(100vh - 140px);
+
+  @include respond-to('md') {
+    padding-top: calc($nav-height + 3.5rem);
+    padding-bottom: 6rem;
+  }
+}
+
+.gradient-text {
+  @include gradient-text;
+}
+
+.name-display {
+  font-family: $font-name;
+  letter-spacing: -0.02em;
+}
+
+.mono-label {
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+// Reusable Glass Card
+.glass-card {
+  @include glass-panel(18px);
+  border-radius: $radius-lg;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      145deg,
+      var(--surface-highlight),
+      transparent 45%,
+      var(--border-subtle)
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  &:hover {
+    border-color: var(--border-glass-hover);
+    box-shadow: var(--shadow-3d);
+  }
+}
+
+// Shared Buttons
+.btn {
+  @include flex-center(0.55rem);
+  @include focus-ring;
+  padding: 0.78rem 1.45rem;
+  border-radius: $radius-full;
+  font-weight: 600;
+  font-size: 0.94rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    transform $transition-fast,
+    box-shadow $transition-base,
+    background-color $transition-base,
+    border-color $transition-base;
+
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  &--primary {
+    background: var(--accent-gradient);
+    color: var(--text-on-accent);
+    box-shadow: 0 10px 26px -8px var(--accent-glow);
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -8px var(--accent-glow);
+    }
+  }
+
+  &--glass {
+    @include glass-panel(14px);
+    color: var(--text-primary);
+
+    &:hover {
+      transform: translateY(-2px);
+      background: var(--surface-glass-hover);
+      border-color: var(--border-glass-hover);
+    }
+  }
+}
+
+// Tag / Tech Pill
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: $radius-full;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--surface-highlight);
+  border: 1px solid var(--border-glass);
+  transition:
+    border-color $transition-fast,
+    color $transition-fast,
+    transform $transition-fast;
+
+  &:hover {
+    border-color: var(--border-glass-hover);
+    color: var(--accent-primary);
+  }
+}
+
+// Ambient 3D Perspective Background Grid
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-bg;
+  pointer-events: none;
+  overflow: hidden;
+
+  &__grid {
+    position: absolute;
+    inset: -20%;
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(circle at 50% 35%, #000 15%, transparent 75%);
+    -webkit-mask-image: radial-gradient(circle at 50% 35%, #000 15%, transparent 75%);
+  }
+
+  &__orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(95px);
+    opacity: 0.42;
+
+    &--one {
+      width: 440px;
+      height: 440px;
+      top: -120px;
+      left: -80px;
+      background: radial-gradient(circle, var(--accent-primary), transparent 70%);
+    }
+
+    &--two {
+      width: 500px;
+      height: 500px;
+      bottom: -160px;
+      right: -100px;
+      background: radial-gradient(circle, var(--accent-secondary), transparent 70%);
+    }
+  }
+}

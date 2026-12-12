@@ -1,0 +1,94 @@
+// =============================================================================
+// Dark & Light Mode CSS Custom Properties
+// Palette: Midnight Purple, Lavender & Magenta
+// Controlled dynamically via [data-theme="dark"] or [data-theme="light"] on <html>
+// =============================================================================
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  // Backgrounds (Midnight Plum / Deep Purple)
+  --bg-primary: #090612;
+  --bg-secondary: #120c21;
+  --bg-elevated: #1a1230;
+
+  // Glassmorphism Surfaces
+  --surface-glass: rgba(20, 13, 38, 0.6);
+  --surface-glass-strong: rgba(20, 13, 38, 0.86);
+  --surface-glass-hover: rgba(31, 20, 56, 0.76);
+  --surface-highlight: rgba(255, 255, 255, 0.06);
+
+  // Borders
+  --border-glass: rgba(196, 181, 253, 0.18);
+  --border-glass-hover: rgba(232, 121, 249, 0.5);
+  --border-subtle: rgba(196, 181, 253, 0.11);
+
+  // Typography
+  --text-primary: #faf5ff;
+  --text-secondary: #ded4f0;
+  --text-muted: #a696c4;
+  --text-on-accent: #0f071c;
+
+  // Brand Accents (Lavender + Orchid Purple + Magenta)
+  --accent-primary: #c4b5fd;
+  --accent-secondary: #e879f9;
+  --accent-tertiary: #f472b6;
+  --accent-gradient: linear-gradient(135deg, #c4b5fd 0%, #c084fc 50%, #f472b6 100%);
+  --accent-glow: rgba(232, 121, 249, 0.28);
+
+  // 3D Depth & Shadows
+  --shadow-glass: 0 12px 40px -10px rgba(4, 2, 12, 0.82);
+  --shadow-3d: 0 24px 60px -16px rgba(4, 2, 12, 0.9),
+    0 0 34px -8px rgba(232, 121, 249, 0.24);
+  --grid-line: rgba(196, 181, 253, 0.055);
+
+  // Status Colors
+  --status-success: #34d399;
+  --status-warning: #fbbf24;
+  --status-error: #fb7185;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  // Backgrounds (Soft Lavender Mist & Pearl)
+  --bg-primary: #faf7ff;
+  --bg-secondary: #f1e9fe;
+  --bg-elevated: #ffffff;
+
+  // Glassmorphism Surfaces
+  --surface-glass: rgba(255, 255, 255, 0.74);
+  --surface-glass-strong: rgba(255, 255, 255, 0.92);
+  --surface-glass-hover: rgba(255, 255, 255, 0.9);
+  --surface-highlight: rgba(255, 255, 255, 0.88);
+
+  // Borders
+  --border-glass: rgba(88, 28, 135, 0.12);
+  --border-glass-hover: rgba(192, 38, 211, 0.45);
+  --border-subtle: rgba(88, 28, 135, 0.08);
+
+  // Typography
+  --text-primary: #1a0f2e;
+  --text-secondary: #423161;
+  --text-muted: #705d94;
+  --text-on-accent: #ffffff;
+
+  // Brand Accents (Royal Purple + Magenta + Orchid)
+  --accent-primary: #7e22ce;
+  --accent-secondary: #c026d3;
+  --accent-tertiary: #db2777;
+  --accent-gradient: linear-gradient(135deg, #6d28d9 0%, #9333ea 52%, #db2777 100%);
+  --accent-glow: rgba(147, 51, 234, 0.22);
+
+  // 3D Depth & Shadows
+  --shadow-glass: 0 12px 36px -12px rgba(34, 15, 68, 0.13);
+  --shadow-3d: 0 24px 52px -18px rgba(34, 15, 68, 0.2),
+    0 0 28px -8px rgba(192, 38, 211, 0.18);
+  --grid-line: rgba(88, 28, 135, 0.045);
+
+  // Status Colors
+  --status-success: #059669;
+  --status-warning: #d97706;
+  --status-error: #e11d48;
+}

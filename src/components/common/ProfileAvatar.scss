@@ -1,0 +1,58 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.profile-avatar {
+  position: relative;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: var(--accent-gradient);
+  box-shadow: 0 10px 26px -8px var(--accent-glow);
+  flex-shrink: 0;
+  overflow: hidden;
+
+  &--sm {
+    width: 40px;
+    height: 40px;
+    padding: 2px;
+  }
+
+  &--md {
+    width: 54px;
+    height: 54px;
+  }
+
+  &--lg {
+    width: 78px;
+    height: 78px;
+    padding: 3px;
+  }
+
+  &--xl {
+    width: 104px;
+    height: 104px;
+    padding: 3px;
+  }
+
+  &__inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--bg-elevated);
+    @include flex-center;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+  }
+
+  &__svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+}

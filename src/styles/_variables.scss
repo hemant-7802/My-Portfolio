@@ -1,0 +1,44 @@
+// =============================================================================
+// Design Tokens: Typography, Spacing, Radii, Breakpoints & Z-Index Scale
+// =============================================================================
+
+// Font Families
+$font-name: 'Syne', 'Space Grotesk', system-ui, sans-serif;
+$font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+$font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+$font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+// Layout Measurements
+$container-max: 1200px;
+$container-pad-x: 1.5rem;
+$nav-height: 76px;
+
+// Border Radii
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 20px;
+$radius-xl: 28px;
+$radius-full: 9999px;
+
+// Transitions
+$ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+$transition-fast: 180ms $ease-out-expo;
+$transition-base: 300ms $ease-out-expo;
+$transition-slow: 500ms $ease-out-expo;
+
+// Responsive Breakpoints
+$breakpoints: (
+  'sm': 576px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1280px,
+);
+
+// Z-Index Layers
+$z-bg: 0;
+$z-base: 1;
+$z-sticky: 50;
+$z-navbar: 100;
+$z-drawer: 200;
+$z-modal: 300;
+$z-cursor: 999;

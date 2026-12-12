@@ -1,0 +1,80 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  position: relative;
+  z-index: $z-base;
+  padding: 0 0 2.5rem;
+
+  &__inner {
+    @include glass-panel(18px);
+    border-radius: $radius-xl;
+    padding: 2rem 1.5rem;
+    display: grid;
+    gap: 1.75rem;
+
+    @include respond-to('md') {
+      padding: 2.25rem 2.5rem;
+      grid-template-columns: 1.4fr 1fr auto;
+      align-items: center;
+    }
+  }
+
+  &__brand {
+    h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.35rem;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 38ch;
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+
+    a {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      transition: color $transition-fast;
+
+      &:hover {
+        color: var(--accent-primary);
+      }
+    }
+  }
+
+  &__socials {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  &__social-btn {
+    @include glass-panel(12px);
+    @include flex-center;
+    @include focus-ring;
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-full;
+    color: var(--text-secondary);
+
+    &:hover {
+      color: var(--accent-primary);
+      border-color: var(--border-glass-hover);
+      transform: translateY(-2px);
+    }
+  }
+
+  &__bottom {
+    margin-top: 1.1rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+}

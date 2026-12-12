@@ -1,0 +1,37 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.section-heading {
+  margin-bottom: 2.5rem;
+
+  &--center {
+    text-align: center;
+    margin-inline: auto;
+    max-width: 700px;
+
+    .section-heading__eyebrow {
+      margin-inline: auto;
+    }
+  }
+
+  &__eyebrow {
+    margin-bottom: 0.9rem;
+    color: var(--accent-primary);
+  }
+
+  &__title {
+    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    margin-bottom: 0.85rem;
+  }
+
+  &__subtitle {
+    color: var(--text-secondary);
+    font-size: clamp(0.98rem, 1.4vw, 1.1rem);
+    max-width: 62ch;
+    line-height: 1.7;
+  }
+
+  &--center &__subtitle {
+    margin-inline: auto;
+  }
+}

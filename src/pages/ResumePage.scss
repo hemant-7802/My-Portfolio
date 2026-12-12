@@ -1,0 +1,299 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.resume-page {
+  &__header-card {
+    padding: 1.75rem;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    @include respond-to('md') {
+      padding: 2.25rem;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__identity {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+
+    h2 {
+      font-family: $font-name;
+      font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      font-family: $font-mono;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 0.85rem;
+    }
+  }
+
+  &__meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  &__summary {
+    padding: 1.6rem 1.85rem;
+    margin-bottom: 2.75rem;
+
+    h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.55rem;
+    }
+
+    p {
+      color: var(--text-secondary);
+      line-height: 1.72;
+    }
+  }
+
+  &__columns {
+    display: grid;
+    gap: 2.25rem;
+    margin-bottom: 3rem;
+
+    @include respond-to('lg') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__col-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.35rem;
+    margin-bottom: 1.35rem;
+
+    svg {
+      color: var(--accent-primary);
+    }
+  }
+
+  &__timeline {
+    position: relative;
+    padding-left: 1.65rem;
+    display: grid;
+    gap: 1.35rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(
+        to bottom,
+        var(--accent-primary),
+        var(--accent-secondary),
+        transparent
+      );
+      opacity: 0.45;
+    }
+  }
+
+  &__timeline-item {
+    position: relative;
+  }
+
+  &__timeline-dot {
+    position: absolute;
+    left: -1.65rem;
+    top: 1.4rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    border: 2.5px solid var(--accent-primary);
+    box-shadow: 0 0 0 4px var(--accent-glow);
+  }
+
+  &__card {
+    padding: 1.5rem 1.65rem;
+
+    h4 {
+      font-size: 1.12rem;
+      margin: 0.65rem 0 0.25rem;
+    }
+  }
+
+  &__period {
+    color: var(--accent-primary);
+  }
+
+  &__org {
+    font-size: 0.9rem;
+    color: var(--accent-secondary);
+    font-weight: 500;
+    margin-bottom: 0.85rem;
+  }
+
+  &__points {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+
+    li {
+      position: relative;
+      padding-left: 1rem;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.62em;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent-tertiary);
+      }
+    }
+  }
+
+  &__certs-grid {
+    display: grid;
+    gap: 1rem;
+
+    @include respond-to('sm') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__cert-card {
+    padding: 1.25rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+
+    svg {
+      color: var(--accent-tertiary);
+      flex-shrink: 0;
+    }
+
+    span {
+      font-weight: 500;
+      font-size: 0.94rem;
+    }
+  }
+
+  &__extras-grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__extra-card {
+    padding: 1.6rem 1.75rem;
+
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 1.18rem;
+      margin-bottom: 1.1rem;
+
+      svg {
+        color: var(--accent-primary);
+      }
+    }
+  }
+
+  &__dot-list {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  &__dot-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+  }
+
+  &__dots {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border-glass);
+
+    &.is-filled {
+      background: var(--accent-primary);
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+  }
+
+  &__lang-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+}
+
+// =============================================================================
+// Clean Printable CV Layout
+// =============================================================================
+@media print {
+  .navbar-wrapper,
+  .footer,
+  .custom-cursor,
+  .ambient-backdrop,
+  .resume-page__actions {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .page-section {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  .glass-card,
+  .tilt-card {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    transform: none !important;
+  }
+
+  .gradient-text {
+    background: none !important;
+    color: #7e22ce !important;
+  }
+}
