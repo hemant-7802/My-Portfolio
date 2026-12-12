@@ -4,18 +4,28 @@
 .contact-page {
   &__grid {
     display: grid;
-    gap: 2rem;
+    gap: 1.5rem;
     align-items: start;
+
+    > * {
+      min-width: 0;
+    }
 
     @include respond-to('lg') {
       grid-template-columns: 0.9fr 1.1fr;
+      gap: 2rem;
     }
   }
 
   &__info-card {
-    padding: 2rem;
+    padding: 1.35rem;
     display: grid;
-    gap: 1.4rem;
+    gap: 1.25rem;
+
+    @include respond-to('sm') {
+      padding: 2rem;
+      gap: 1.4rem;
+    }
   }
 
   &__availability {
@@ -120,7 +130,11 @@
 
   // Form Card
   &__form-card {
-    padding: 2rem;
+    padding: 1.35rem;
+
+    @include respond-to('sm') {
+      padding: 2rem;
+    }
 
     @include respond-to('md') {
       padding: 2.35rem;

@@ -3,10 +3,16 @@
 .tilt-card-wrapper {
   perspective: 1100px;
   height: 100%;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .tilt-card {
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   transform-style: preserve-3d;
   transition: transform 220ms $ease-out-expo;
   will-change: transform;
@@ -34,6 +40,7 @@
     position: relative;
     z-index: 1;
     width: 100%;
+    min-width: 0;
     height: 100%;
     display: inherit;
     flex-direction: inherit;

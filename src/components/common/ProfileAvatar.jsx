@@ -19,7 +19,6 @@ export default function ProfileAvatar({ size = 'md', src, className = '' }) {
             src={imageSrc}
             alt={PROFILE.name}
             className="profile-avatar__img"
-            decoding="async"
             onError={() => setImgFailed(true)}
           />
         ) : (

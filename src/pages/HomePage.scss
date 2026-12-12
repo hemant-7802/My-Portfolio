@@ -15,6 +15,10 @@
   padding-top: 1rem;
   padding-bottom: 3.5rem;
 
+  > * {
+    min-width: 0;
+  }
+
   @include respond-to('lg') {
     grid-template-columns: 1.12fr 0.88fr;
     gap: 3.25rem;
@@ -260,6 +264,10 @@
     display: grid;
     gap: 2rem;
     align-items: center;
+
+    > * {
+      min-width: 0;
+    }
 
     @include respond-to('lg') {
       grid-template-columns: 1.3fr 0.7fr;

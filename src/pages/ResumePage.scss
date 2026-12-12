@@ -3,11 +3,15 @@
 
 .resume-page {
   &__header-card {
-    padding: 1.75rem;
+    padding: 1.35rem;
     margin-bottom: 2rem;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.35rem;
+
+    @include respond-to('sm') {
+      padding: 1.75rem;
+    }
 
     @include respond-to('md') {
       padding: 2.25rem;
@@ -19,19 +23,37 @@
 
   &__identity {
     display: flex;
-    align-items: center;
-    gap: 1.25rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    min-width: 0;
+    width: 100%;
+
+    > div {
+      min-width: 0;
+      width: 100%;
+    }
+
+    @include respond-to('sm') {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.25rem;
+
+      > div {
+        width: auto;
+      }
+    }
 
     h2 {
       font-family: $font-name;
-      font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+      font-size: clamp(1.45rem, 2.6vw, 2.1rem);
       margin-bottom: 0.25rem;
     }
 
     p {
       font-family: $font-mono;
-      font-size: 0.85rem;
-      letter-spacing: 0.14em;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent-primary);
       margin-bottom: 0.85rem;
@@ -70,6 +92,10 @@
     display: grid;
     gap: 2.25rem;
     margin-bottom: 3rem;
+
+    > * {
+      min-width: 0;
+    }
 
     @include respond-to('lg') {
       grid-template-columns: repeat(2, 1fr);

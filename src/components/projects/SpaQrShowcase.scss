@@ -5,8 +5,12 @@
   margin-bottom: 3.5rem;
 
   &__card {
-    padding: 1.75rem;
+    padding: 1.25rem;
     border-radius: $radius-xl;
+
+    @include respond-to('sm') {
+      padding: 1.75rem;
+    }
 
     @include respond-to('md') {
       padding: 2.4rem;
@@ -15,11 +19,17 @@
 
   &__grid {
     display: grid;
-    gap: 2.25rem;
+    gap: 1.75rem;
     align-items: center;
+
+    > * {
+      min-width: 0;
+      width: 100%;
+    }
 
     @include respond-to('lg') {
       grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.25rem;
     }
   }
 
@@ -75,7 +85,9 @@
 
   // QR + Link Access Panel
   &__qr-panel {
-    padding: 1.5rem;
+    width: 100%;
+    min-width: 0;
+    padding: 1.15rem;
     border-radius: $radius-lg;
     background: var(--surface-highlight);
     border: 1px solid var(--border-glass);
@@ -84,6 +96,10 @@
     align-items: center;
     text-align: center;
     gap: 1rem;
+
+    @include respond-to('sm') {
+      padding: 1.5rem;
+    }
   }
 
   &__qr-mode {
@@ -130,6 +146,8 @@
 
   &__copy-row {
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -141,6 +159,7 @@
 
   &__url-text {
     flex: 1;
+    min-width: 0;
     font-family: $font-mono;
     font-size: 0.72rem;
     color: var(--text-muted);

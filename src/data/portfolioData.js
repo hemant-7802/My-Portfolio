@@ -7,7 +7,7 @@ export const PROFILE = {
   name: 'Hemant Bhargav',
   initials: 'HB',
   avatarUrl: '/profile-photo.jpg',
-  resumePhotoUrl: 'https://iili.io/oIqLREB.jpg',
+  resumePhotoUrl: '/resume-photo.jpg',
   role: 'AI & Data Science',
   degreeLabel: 'MCA in AI & Data Science',
   headline: 'Turning complex data & AI models into intuitive digital products.',

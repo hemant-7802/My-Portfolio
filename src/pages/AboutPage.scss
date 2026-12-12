@@ -8,6 +8,10 @@
     margin-bottom: 4rem;
     align-items: stretch;
 
+    > * {
+      min-width: 0;
+    }
+
     @include respond-to('lg') {
       grid-template-columns: 0.9fr 1.1fr;
     }
