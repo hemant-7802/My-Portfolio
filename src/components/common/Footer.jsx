@@ -57,13 +57,14 @@ export default function Footer() {
             >
               <LinkedinIcon size={18} />
             </a>
-            <Link
-              to="/contact"
+            <a
+              href={`mailto:${PROFILE.contactFormEmail || PROFILE.email}`}
               className="footer__social-btn"
-              aria-label="Contact Hemant"
+              aria-label={`Email ${PROFILE.contactFormEmail || PROFILE.email}`}
+              title={`Email ${PROFILE.contactFormEmail || PROFILE.email}`}
             >
               <Mail size={18} />
-            </Link>
+            </a>
           </div>
         </div>
 

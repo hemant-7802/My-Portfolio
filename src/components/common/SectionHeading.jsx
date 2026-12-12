@@ -17,7 +17,7 @@ export default function SectionHeading({
       className={`section-heading ${align === 'center' ? 'section-heading--center' : ''}`}
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
     >
       {eyebrow && (

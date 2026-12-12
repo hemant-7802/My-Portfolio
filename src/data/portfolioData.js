@@ -6,7 +6,7 @@
 export const PROFILE = {
   name: 'Hemant Bhargav',
   initials: 'HB',
-  avatarUrl: '/profile-photo.jpg',
+  avatarUrl: '', // Set to '/profile-photo.jpg' once you add that file to public/
   resumePhotoUrl: '/resume-photo.jpg',
   role: 'AI & Data Science',
   degreeLabel: 'MCA in AI & Data Science',

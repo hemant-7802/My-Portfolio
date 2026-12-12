@@ -42,7 +42,7 @@ export default function ResumePage() {
         <div className="glass-card resume-page__header-card">
           <div className="resume-page__identity">
             <ProfileAvatar size="xl" src={PROFILE.resumePhotoUrl} />
-            <div>
+            <div className="resume-page__identity-info">
               <h2 className="name-display">{PROFILE.name}</h2>
               <p>{PROFILE.role}</p>
               <div className="resume-page__meta-pills">
@@ -97,9 +97,9 @@ export default function ResumePage() {
                 <motion.div
                   key={`${edu.degree}-${edu.period}`}
                   className="resume-page__timeline-item"
-                  initial={{ opacity: 0, x: -14 }}
+                  initial={{ opacity: 0, x: -16 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.12 }}
                   transition={{ duration: 0.4, delay: idx * 0.06 }}
                 >
                   <span className="resume-page__timeline-dot" aria-hidden="true" />
@@ -133,9 +133,9 @@ export default function ResumePage() {
                 <motion.div
                   key={exp.role}
                   className="resume-page__timeline-item"
-                  initial={{ opacity: 0, x: -14 }}
+                  initial={{ opacity: 0, x: -16 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.12 }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
                 >
                   <span className="resume-page__timeline-dot" aria-hidden="true" />
@@ -210,9 +210,10 @@ export default function ResumePage() {
           {RESUME_DATA.certifications.map((cert, idx) => (
             <motion.div
               key={cert}
-              initial={{ opacity: 0, y: 12 }}
+              className="resume-page__cert-item"
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.35, delay: idx * 0.06 }}
             >
               <TiltCard className="resume-page__cert-card" maxTilt={5}>
