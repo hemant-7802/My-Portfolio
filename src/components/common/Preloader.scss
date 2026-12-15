@@ -1,0 +1,264 @@
+@use '../../styles/variables' as *;
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  overflow: hidden;
+  pointer-events: auto;
+
+  &__curtain {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background-color: #06040d;
+    transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+    will-change: transform;
+
+    &--top {
+      top: 0;
+      background-color: #06040d;
+      background-image: radial-gradient(
+        circle at 50% 110%,
+        rgba(196, 181, 253, 0.16),
+        transparent 68%
+      );
+      border-bottom: 1px solid rgba(235, 224, 255, 0.09);
+    }
+
+    &--bottom {
+      bottom: 0;
+      background-color: #06040d;
+      background-image: radial-gradient(
+        circle at 50% -10%,
+        rgba(244, 114, 182, 0.14),
+        transparent 68%
+      );
+      border-top: 1px solid rgba(235, 224, 255, 0.09);
+    }
+  }
+
+  &.is-exiting &__curtain--top {
+    transform: translateY(-102%);
+  }
+
+  &.is-exiting &__curtain--bottom {
+    transform: translateY(102%);
+  }
+
+  &__stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    color: #faf5ff;
+    transition:
+      opacity 0.45s ease,
+      transform 0.65s $ease-out-expo;
+  }
+
+  &.is-exiting &__stage {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+
+  &__crest {
+    width: 84px;
+    height: 84px;
+    margin-bottom: 1.65rem;
+    filter: drop-shadow(0 0 28px rgba(192, 132, 252, 0.35));
+  }
+
+  &__draw-frame {
+    stroke-dasharray: 420;
+    stroke-dashoffset: 420;
+    animation: preloaderFrameDraw 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards;
+  }
+
+  &__crest-letters {
+    font-family: $font-name;
+    font-weight: 700;
+  }
+
+  &__mask {
+    overflow: hidden;
+    text-align: center;
+  }
+
+  &__reveal {
+    display: block;
+    transform: translateY(115%);
+    opacity: 0;
+    animation: preloaderMaskUp 0.75s $ease-out-expo forwards;
+
+    &--one {
+      animation-delay: 0.18s;
+    }
+
+    &--two {
+      animation-delay: 0.38s;
+    }
+  }
+
+  &__wordmark {
+    display: inline-block;
+    font-family: $font-name;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 4vw, 2.15rem);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    background: linear-gradient(
+      110deg,
+      #f3ebff 0%,
+      #ffffff 36%,
+      #f472b6 52%,
+      #e2d2fa 70%,
+      #f3ebff 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: preloaderShimmer 1.6s ease-out 0.2s 1 forwards;
+  }
+
+  &__horizon {
+    width: min(320px, 72vw);
+    height: 1px;
+    margin: 1.05rem 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(243, 235, 255, 0.85) 50%,
+      transparent
+    );
+    transform: scaleX(0);
+    animation: preloaderExpandLine 0.9s $ease-out-expo 0.15s forwards;
+  }
+
+  &__subtitle {
+    font-family: $font-mono;
+    font-size: clamp(0.68rem, 1.8vw, 0.82rem);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #f3ebff;
+  }
+
+  &__footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1.35rem 1.75rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    z-index: 3;
+    color: #f3ebff;
+    transition: opacity 0.35s ease;
+  }
+
+  &.is-exiting &__footer {
+    opacity: 0;
+  }
+
+  &__meta {
+    display: none;
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1.5;
+
+    @media (min-width: 576px) {
+      display: block;
+    }
+
+    span {
+      display: block;
+      opacity: 0.55;
+    }
+  }
+
+  &__counter-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+
+  &__counter {
+    font-family: $font-name;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1;
+    color: #faf5ff;
+  }
+
+  &__pct-sign {
+    font-family: $font-mono;
+    font-size: 0.78rem;
+    opacity: 0.65;
+  }
+
+  &__skip {
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.45rem 0.9rem;
+    border-radius: $radius-full;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: rgba(250, 245, 255, 0.85);
+    transition:
+      border-color $transition-fast,
+      color $transition-fast,
+      background-color $transition-fast;
+
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.48);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+  }
+}
+
+@keyframes preloaderFrameDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes preloaderExpandLine {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes preloaderMaskUp {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes preloaderShimmer {
+  0% {
+    background-position: 120% center;
+  }
+  100% {
+    background-position: -100% center;
+  }
+}
+
+@media print {
+  .preloader {
+    display: none !important;
+  }
+}

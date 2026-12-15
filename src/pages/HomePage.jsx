@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -54,11 +55,66 @@ const EXPLORE_CARDS = [
   },
 ];
 
+function KineticName({ text }) {
+  return (
+    <span className="kinetic-name name-display" aria-label={text}>
+      {text.split('').map((char, index) =>
+        char === ' ' ? (
+          <span key={`space-${index}`} className="kinetic-space" aria-hidden="true" />
+        ) : (
+          <span key={`${char}-${index}`} className="kinetic-char" aria-hidden="true">
+            {char}
+          </span>
+        )
+      )}
+    </span>
+  );
+}
+
+function MagneticLink({ to, className, children }) {
+  const linkRef = useRef(null);
+
+  const handleMove = (e) => {
+    if (!linkRef.current || window.matchMedia('(pointer: coarse)').matches) {
+      return;
+    }
+    const rect = linkRef.current.getBoundingClientRect();
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height / 2);
+    linkRef.current.style.transform = `translate(${(dx * 0.18).toFixed(1)}px, ${(dy * 0.22).toFixed(1)}px)`;
+  };
+
+  const handleLeave = () => {
+    if (linkRef.current) {
+      linkRef.current.style.transform = 'translate(0px, 0px)';
+    }
+  };
+
+  return (
+    <Link
+      ref={linkRef}
+      to={to}
+      className={`magnetic-btn ${className}`.trim()}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+    >
+      {children}
+    </Link>
+  );
+}
+
 /**
- * Landing page with 3D-inspired Hero showcase, key metrics,
- * Student Performance Analyzer spotlight, and quick navigation cards.
+ * Landing page with Beyond-the-Game 3D Holographic Hero showcase, kinetic name,
+ * magnetic buttons, key metrics, and Student Performance Analyzer spotlight.
  */
 export default function HomePage() {
+  const tiltReadoutRef = useRef(null);
+
+  const handleHeroTilt = ({ rx, ry }) => {
+    if (!tiltReadoutRef.current) return;
+    tiltReadoutRef.current.textContent =
+      rx === 0 && ry === 0 ? '3D HOLO' : `${rx.toFixed(1)}° / ${ry.toFixed(1)}°`;
+  };
   return (
     <div className="page-section home-page">
       <div className="container">
@@ -75,8 +131,7 @@ export default function HomePage() {
             </div>
 
             <h1 className="hero__title">
-              Hi, I&apos;m{' '}
-              <span className="gradient-text name-display">{PROFILE.name}</span>.
+              Hi, I&apos;m <KineticName text={PROFILE.name} />.
               <br />
               Building <span className="gradient-text">AI-Driven</span> Web
               Experiences.
@@ -89,14 +144,14 @@ export default function HomePage() {
             </p>
 
             <div className="hero__actions">
-              <Link to="/projects" className="btn btn--primary">
+              <MagneticLink to="/projects" className="btn btn--primary">
                 <FolderGit2 size={18} />
                 Explore Projects
-              </Link>
-              <Link to="/resume" className="btn btn--glass">
+              </MagneticLink>
+              <MagneticLink to="/resume" className="btn btn--glass">
                 <FileText size={18} />
                 View Resume
-              </Link>
+              </MagneticLink>
             </div>
 
             <div className="hero__socials">
@@ -136,17 +191,18 @@ export default function HomePage() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
-            <motion.div
-              className="hero-visual__float-chip hero-visual__float-chip--top"
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-            >
+            <div className="hero-visual__float-chip hero-visual__float-chip--top">
               <TrendingUp size={15} />
               <span>AI &amp; Data Insights</span>
-            </motion.div>
+            </div>
 
-            <TiltCard className="hero-visual__card" maxTilt={9}>
-              <div className="hero-visual__top">
+            <TiltCard
+              className="hero-visual__card"
+              maxTilt={11}
+              holographic
+              onTiltChange={handleHeroTilt}
+            >
+              <div className="hero-visual__top hero-visual__layer-mid">
                 <div className="hero-visual__identity">
                   <ProfileAvatar size="md" />
                   <div>
@@ -156,13 +212,13 @@ export default function HomePage() {
                     <div className="hero-visual__degree">{PROFILE.role}</div>
                   </div>
                 </div>
-                <span className="tag-pill">
+                <span className="tag-pill hero-visual__tilt-readout">
                   <Sparkles size={12} />
-                  3D UI
+                  <span ref={tiltReadoutRef}>3D HOLO</span>
                 </span>
               </div>
 
-              <div className="hero-visual__widget">
+              <div className="hero-visual__widget hero-visual__layer-high">
                 <div className="hero-visual__widget-header">
                   <strong>Student Performance Trend</strong>
                   <span className="gradient-text">SPA Preview</span>
@@ -191,26 +247,17 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="hero-visual__tags">
+              <div className="hero-visual__tags hero-visual__layer-mid">
                 <span className="tag-pill">Machine Learning</span>
                 <span className="tag-pill">Data Analytics</span>
                 <span className="tag-pill">React + SCSS</span>
               </div>
             </TiltCard>
 
-            <motion.div
-              className="hero-visual__float-chip hero-visual__float-chip--bottom"
-              animate={{ y: [0, 8, 0] }}
-              transition={{
-                duration: 4.5,
-                repeat: Infinity,
-                ease: 'easeInOut',
-                delay: 0.5,
-              }}
-            >
+            <div className="hero-visual__float-chip hero-visual__float-chip--bottom">
               <QrCode size={15} />
               <span>QR Project Access</span>
-            </motion.div>
+            </div>
           </motion.div>
         </section>
 

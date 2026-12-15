@@ -1,7 +1,7 @@
 @use '../../styles/variables' as *;
 
 .tilt-card-wrapper {
-  perspective: 1100px;
+  perspective: 1200px;
   height: 100%;
   width: 100%;
   max-width: 100%;
@@ -34,6 +34,22 @@
 
   &:hover &__glare {
     opacity: 1;
+  }
+
+  // Lightweight Holographic Foil Sheen (GPU-friendly single radial glare)
+  &--holo {
+    .tilt-card__glare {
+      background: radial-gradient(
+        circle 280px at var(--glare-x, 50%) var(--glare-y, 50%),
+        var(--accent-glow),
+        rgba(196, 181, 253, 0.12) 45%,
+        transparent 72%
+      );
+    }
+
+    &:hover {
+      border-color: var(--accent-secondary);
+    }
   }
 
   &__content {
