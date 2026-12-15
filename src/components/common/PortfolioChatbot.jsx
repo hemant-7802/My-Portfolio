@@ -102,9 +102,22 @@ export default function PortfolioChatbot() {
       };
     }
 
+    if (q.includes('easy') || q.includes('event')) {
+      const easyEvents = PROJECTS.find((p) => p.id === 'easy-events');
+      return {
+        text: easyEvents
+          ? `${easyEvents.title}: ${easyEvents.description}`
+          : 'EasyEvents is a collaborative React + Vite event and wedding planning hub deployed on Render.',
+        externalLink: {
+          label: 'Open EasyEvents Live',
+          href: easyEvents?.liveUrl || 'https://easyevents.onrender.com/',
+        },
+      };
+    }
+
     if (q.includes('project')) {
       return {
-        text: 'Hemant has two featured live builds: Student Performance Analyzer (Streamlit) and Real-Time Chat App (Render).',
+        text: 'Hemant has three live builds: Student Performance Analyzer (Streamlit), Real-Time Chat App (Render), and EasyEvents (Render).',
         routeLink: { label: 'Go to Projects Page', to: '/projects' },
       };
     }

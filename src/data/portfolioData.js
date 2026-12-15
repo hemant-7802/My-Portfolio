@@ -173,6 +173,23 @@ export const PROJECTS = [
     liveUrl: 'https://chat-app-1hk0.onrender.com',
     repoUrl: 'https://github.com/hemant-7802',
   },
+  {
+    id: 'easy-events',
+    title: 'EasyEvents',
+    tagline: 'Event & Wedding Planning Hub (Team Project)',
+    category: 'Full-Stack & Web',
+    status: 'Live Build',
+    description:
+      'A collaborative React + Vite event and wedding organization platform featuring a hero showcase, service highlights, team carousel, interactive customer reviews, dark mode toggle, authentication pages, and location-linked contact form.',
+    highlights: [
+      'Full-width photo hero carousel, Why Us service cards, and Our Team member slider',
+      'Interactive Customer Reviews section, Google Maps contact section, and Dark Mode toggle',
+      'Login and Sign Up flows deployed live on Render',
+    ],
+    techStack: ['React + Vite', 'Dark Mode', 'Auth UI', 'Render'],
+    liveUrl: 'https://easyevents.onrender.com/',
+    repoUrl: 'https://github.com/hemant-7802',
+  },
 ];
 
 export const RESUME_DATA = {
